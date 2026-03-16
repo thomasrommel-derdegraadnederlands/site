@@ -1,0 +1,29 @@
+backend:
+  name: git-gateway
+  branch: main
+media_folder: "images/uploads"
+public_folder: "/images/uploads"
+collections:
+  - name: "pagina's"
+    label: "Pagina’s"
+    files:
+      - file: "index.md"
+        label: "Startpagina"
+        name: "start"
+        fields:
+          - {label: Titel, name: title, widget: string}
+          - {label: Inhoud, name: body, widget: markdown}
+      - file: "leerplan.md"
+        label: "Leerplan"
+        name: "leerplan"
+        fields:
+          - {label: Titel, name: title, widget: string}
+          - {label: Inhoud, name: body, widget: markdown}
+  - name: "oefeningen"
+    label: "Oefeningen"
+    folder: "oefeningen"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - {label: Titel, name: title, widget: string}
+      - {label: Inhoud, name: body, widget: markdown}
